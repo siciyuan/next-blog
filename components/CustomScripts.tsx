@@ -1,10 +1,19 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Script from 'next/script'
 import type { CustomScript } from '@/lib/config'
 
 export default function CustomScripts({ scripts }: { scripts?: CustomScript[] }) {
-  if (!scripts?.length) return null
+  // 首屏不渲染脚本：等 React 完成 hydration、首屏组件（如 ThemeProvider
+  // 的 mounted 切换）提交之后再挂载，避免注入的 DOM 随后被首屏重渲染清掉。
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    setReady(true)
+  }, [])
+
+  if (!ready || !scripts?.length) return null
 
   return (
     <>
@@ -12,9 +21,7 @@ export default function CustomScripts({ scripts }: { scripts?: CustomScript[] })
         const id = item.id ?? `custom-script-${index}`
         const common = {
           id,
-          // 必须等 window.load 之后再注入：afterInteractive 仍可能在首屏
-          // ThemeProvider 完成挂载前执行，导致注入的横幅被首屏重渲染清掉
-          strategy: 'lazyOnload' as const,
+          strategy: 'afterInteractive' as const,
           async: item.async,
           defer: item.defer,
           crossOrigin: item.crossOrigin,
