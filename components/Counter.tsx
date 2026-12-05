@@ -171,7 +171,6 @@ export function PageCounter({ counter }: { counter: CounterConfig }) {
       <span>
         阅读 <span ref={ref} id="busuanzi_page_pv" className="counter-num">-</span>
       </span>
-    
-    </span>
+      </span>
   )
 }
