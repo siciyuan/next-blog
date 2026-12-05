@@ -22,6 +22,7 @@ export default function NotFound() {
       >
         返回首页
       </Link>
+      <script src="https://keepandroidopen.org/banner.js?size=minimal&animation=off"></script>
     </div>
   )
 }
