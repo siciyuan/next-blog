@@ -12,7 +12,9 @@ export default function CustomScripts({ scripts }: { scripts?: CustomScript[] })
         const id = item.id ?? `custom-script-${index}`
         const common = {
           id,
-          strategy: 'afterInteractive' as const,
+          // 必须等 window.load 之后再注入：afterInteractive 仍可能在首屏
+          // ThemeProvider 完成挂载前执行，导致注入的横幅被首屏重渲染清掉
+          strategy: 'lazyOnload' as const,
           async: item.async,
           defer: item.defer,
           crossOrigin: item.crossOrigin,
