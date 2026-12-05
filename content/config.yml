@@ -234,3 +234,21 @@ post:
 customCss: ""
 # 自定义 JS 路径（相对于 public 目录或完整 URL）
 customJs: ""
+
+# ============================================================
+# Custom Components - 全局自定义组件 / 脚本
+# ============================================================
+# 这里配置的内容会注入到每个页面，并一直保留在页面上。
+custom:
+  # 外部脚本或内联脚本，取消注释即可启用
+  scripts: []
+  #   - src: "https://keepandroidopen.org/banner.js?size=minimal&animation=off"
+  #     async: true
+  #     id: "keepandroidopen-banner"
+  #   - inline: "console.log('hello')"
+  #     defer: true
+
+  # 原始 HTML 组件，position 可选 bodyStart / bodyEnd（默认 bodyEnd）
+  html: []
+  #   - position: "bodyEnd"
+  #     content: '<div id="my-widget"></div>'

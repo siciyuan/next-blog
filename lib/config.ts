@@ -180,6 +180,40 @@ export interface PostConfig {
 }
 
 // ============================================================
+// Custom Injections（全局自定义组件 / 脚本）
+// ============================================================
+export interface CustomScript {
+  /** 外部脚本地址，与 inline 二选一 */
+  src?: string
+  /** 内联脚本代码，与 src 二选一 */
+  inline?: string
+  /** 唯一 id，用于避免重复注入 */
+  id?: string
+  async?: boolean
+  defer?: boolean
+  module?: boolean
+  crossOrigin?: 'anonymous' | 'use-credentials'
+  integrity?: string
+  referrerPolicy?: string
+  /** 其他自定义属性，例如 { 'data-foo': 'bar' } */
+  attributes?: Record<string, string>
+}
+
+export interface CustomHtmlBlock {
+  /** 插入位置，默认 bodyEnd */
+  position?: 'bodyStart' | 'bodyEnd'
+  /** 原始 HTML 片段，可用于固定浮层、挂件等 */
+  content: string
+}
+
+export interface CustomConfig {
+  /** 全站注入的脚本，挂载后始终保留在页面上 */
+  scripts?: CustomScript[]
+  /** 全站注入的 HTML 组件 */
+  html?: CustomHtmlBlock[]
+}
+
+// ============================================================
 // Root Config
 // ============================================================
 export interface BlogConfig {
@@ -194,6 +228,7 @@ export interface BlogConfig {
   counter: CounterConfig
   search: SearchConfig
   post: PostConfig
+  custom?: CustomConfig
   customCss?: string
   customJs?: string
 }
@@ -298,6 +333,11 @@ export async function getConfig(): Promise<BlogConfig> {
       showLineNumber: true,
       showCopyButton: true,
       ...raw.post,
+    },
+    custom: {
+      scripts: [],
+      html: [],
+      ...raw.custom,
     },
     customCss: raw.customCss ?? '',
     customJs: raw.customJs ?? '',

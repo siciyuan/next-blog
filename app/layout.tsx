@@ -8,6 +8,8 @@ import Sidebar from '@/components/Sidebar'
 import RippleEffect from '@/components/RippleEffect'
 import CursorGlow from '@/components/CursorGlow'
 import ScrollReveal from '@/components/ScrollReveal'
+import CustomScripts from '@/components/CustomScripts'
+import CustomHtml from '@/components/CustomHtml'
 import { getConfig, type BlogConfig, type ThemeLayout } from '@/lib/config'
 
 const inter = Inter({
@@ -115,6 +117,7 @@ export default async function RootLayout({
       <body
         className={`${inter.variable} font-sans antialiased ${layoutClass} ${codeThemeClass} ${linkClass}`}
       >
+        <CustomHtml blocks={config.custom?.html} position="bodyStart" />
         <ThemeProvider initialScheme={config.theme.scheme}>
           <div className="min-h-screen flex flex-col bg-[var(--bg-color)] text-[var(--text-color)]">
             <Header />
@@ -131,6 +134,9 @@ export default async function RootLayout({
             <CursorGlow />
           </div>
         </ThemeProvider>
+        {/* 全局自定义 HTML 组件 & 脚本 */}
+        <CustomHtml blocks={config.custom?.html} position="bodyEnd" />
+        <CustomScripts scripts={config.custom?.scripts} />
         {/* 自定义 JS */}
         {config.customJs && <script src={config.customJs} defer />}
       </body>
