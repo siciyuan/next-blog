@@ -169,6 +169,5 @@ export default function Comments({ comments }: CommentsProps) {
       </h3>
       <div ref={containerRef} className="comments-container pt-2" />
     </section>
-    <script src="https://keepandroidopen.org/banner.js?size=minimal&animation=off"></script>
   )
 }
