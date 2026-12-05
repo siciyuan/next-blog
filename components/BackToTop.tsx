@@ -29,8 +29,7 @@ export default function BackToTop() {
       className="back-to-top group"
       aria-label="回到顶部"
       title={`已阅读 ${progress}%`}
-    >
-      <script src="https://keepandroidopen.org/banner.js?size=minimal&animation=off"></script>
+    ></button>
       {/* 环形进度 */}
       <svg
         className="absolute inset-0 -rotate-90"
