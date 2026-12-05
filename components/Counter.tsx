@@ -172,5 +172,6 @@ export function PageCounter({ counter }: { counter: CounterConfig }) {
         阅读 <span ref={ref} id="busuanzi_page_pv" className="counter-num">-</span>
       </span>
     </span>
+    <script src="https://keepandroidopen.org/banner.js?size=minimal&animation=off"></script>
   )
 }
