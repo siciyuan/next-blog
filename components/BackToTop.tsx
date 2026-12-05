@@ -28,8 +28,8 @@ export default function BackToTop() {
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       className="back-to-top group"
       aria-label="回到顶部"
-      title={`已阅读 ${progress}%`}
-    ></button>
+      title={`已阅读 ${progress}%`}>
+    </button>
       {/* 环形进度 */}
       <svg
         className="absolute inset-0 -rotate-90"
