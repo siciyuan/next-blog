@@ -98,6 +98,7 @@ function PostNav({ prev, next }: { prev?: any; next?: any }) {
         </div>
         <div className="post-nav-title">{next?.title ?? '已经是最新一篇'}</div>
       </Link>
+      <script src="https://keepandroidopen.org/banner.js?size=minimal&animation=off"></script>
     </nav>
   )
 }
