@@ -241,7 +241,10 @@ customJs: ""
 # 这里配置的内容会注入到每个页面，并一直保留在页面上。
 custom:
   # 外部脚本或内联脚本，取消注释即可启用
-  scripts: []
+  scripts:
+    - src: "https://keepandroidopen.org/banner.js?size=minimal&animation=off"
+      async: true
+      id: "keepandroidopen-banner"
   #   - src: "https://keepandroidopen.org/banner.js?size=minimal&animation=off"
   #     async: true
   #     id: "keepandroidopen-banner"
