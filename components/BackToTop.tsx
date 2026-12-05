@@ -44,7 +44,7 @@ export default function BackToTop() {
           stroke="currentColor"
           strokeOpacity="0.12"
           strokeWidth="2"
-        />
+        /> 
         <circle
           cx="24"
           cy="24"
