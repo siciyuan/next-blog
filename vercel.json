@@ -1,0 +1,23 @@
+{
+  "cleanUrls": false,
+  "rewrites": [
+    {
+      "source": "/ByteDanceVerify.html",
+      "destination": "/verify/bytedance.txt"
+    },
+    {
+      "source": "/yandex_1b5d5cb044d4bd6f.html",
+      "destination": "/verify/yandex_1b5d5cb044d4bd6f.txt"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/ByteDanceVerify.html",
+      "headers": [{ "key": "Content-Type", "value": "text/html; charset=utf-8" }]
+    },
+    {
+      "source": "/yandex_1b5d5cb044d4bd6f.html",
+      "headers": [{ "key": "Content-Type", "value": "text/html; charset=utf-8" }]
+    }
+  ]
+}
