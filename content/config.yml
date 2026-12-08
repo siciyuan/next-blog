@@ -4,11 +4,11 @@
 site:
   title: "鳞游の博客"
   subtitle: "记录生活与技术"
-  description: "这是一个使用Hexo和Next主题搭建的个人博客"
+  description: "这是一个受到Hexo的Next主题启发而使用next.js搭建的个人博客"
   author: "鳞游"
   language: "zh-CN"
   keywords: ["鳞游", "技术", "博客", "生活", "记录", "分享", "个人博客"]
-  url: "https://world123.top"
+  url: "https://sy1.cc.cd"
   favicon: "/favicon.ico"
   # 头像图片 URL 或路径，留空则使用首字母头像（推荐本地路径，避免外站 CDN 拖慢 LCP）
   avatar: "/avatar.jpg"
