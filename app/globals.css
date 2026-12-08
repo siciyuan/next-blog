@@ -51,6 +51,11 @@
   --radius-small: 4px;
   --radius-medium: 8px;
   --radius-large: 14px;
+
+  /* 顶栏 / 面板透明度与毛玻璃强度（由 config.theme 注入，这里给回退默认值） */
+  --header-opacity: 85;
+  --panel-opacity: 92;
+  --glass-blur: 12px;
 }
 
 .dark {
@@ -196,6 +201,32 @@ a:hover {
 
 .dark .site-header-wrap.is-scrolled {
   box-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* ============================================================
+   Glass Surfaces —— 顶栏 / 菜单 / 弹层统一透明度
+   用 color-mix 计算带透明度的背景色，兼容 hex 格式的 --bg-color。
+   --header-opacity / --panel-opacity 由 config.theme 注入（0-100），
+   所有「菜单类」表面共用同一套透明度变量，视觉保持一致。
+   ============================================================ */
+.glass-header {
+  background-color: color-mix(
+    in srgb,
+    var(--bg-color) calc(var(--header-opacity, 85) * 1%),
+    transparent
+  );
+  backdrop-filter: blur(var(--glass-blur, 12px));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px));
+}
+
+.glass-panel {
+  background-color: color-mix(
+    in srgb,
+    var(--bg-color) calc(var(--panel-opacity, 92) * 1%),
+    transparent
+  );
+  backdrop-filter: blur(var(--glass-blur, 12px));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px));
 }
 
 /* 移动端下拉抽屉动画 */

@@ -36,6 +36,23 @@ theme:
   primaryColor: "#222"
   # 次强调色（悬停、标签等）
   accentColor: "#fc6423"
+  # ── 配色方案模板 ──────────────────────────────────────────
+  # 可选：next | mint | ocean | purple | rose | forest | sand | midnight
+  # 顶栏「调色板」按钮可让访客实时切换并记住选择；此处配置站点默认模板。
+  colorScheme: "next"
+  # ── 自定义配色覆盖（高级） ────────────────────────────────
+  # 在所选模板之上叠加，亮色 / 暗色模式同时生效。值为合法 CSS 颜色。
+  # 可选键：accent / primary / primaryHover / bg / text / heading / card /
+  #         border / borderLight / muted / link / linkHover / codeBg / codeColor /
+  #         blockquoteBg / blockquoteBorder / tocBg
+  # colors:
+  #   accent: "#fc6423"
+  #   bg: "#f5f7f9"
+  # ── 菜单 / 顶栏透明度 ────────────────────────────────────
+  # 顶栏背景透明度（0-100，越大越不透明）
+  headerOpacity: 85
+  # 下拉菜单 / 移动端抽屉 / 搜索弹层等面板的背景透明度（0-100）
+  panelOpacity: 92
   # 是否显示文章目录
   showToc: true
   # 目录层级折叠

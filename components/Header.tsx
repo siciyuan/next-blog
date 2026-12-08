@@ -3,6 +3,7 @@ import { getAllPosts, getAllTags, getAllCategories } from '@/lib/posts'
 import dynamic from 'next/dynamic'
 import IdleMount from './IdleMount'
 import ThemeToggle from './ThemeToggle'
+import PaletteToggle from './PaletteToggle'
 import NavLinks, { type NavLinkItem } from './NavLinks'
 import HeaderShell from './HeaderShell'
 import {
@@ -60,7 +61,7 @@ export default async function Header() {
 
   return (
     <HeaderShell>
-      <header className="backdrop-blur-md bg-[var(--bg-color)]/85 border-b border-[var(--border-color)]">
+      <header className="glass-header border-b border-[var(--border-color)]">
         <div className="main-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Brand */}
@@ -93,6 +94,7 @@ export default async function Header() {
                   <Search posts={searchPosts} placeholder={config.search.placeholder} />
                 </IdleMount>
               )}
+              <PaletteToggle />
               <ThemeToggle />
               {/* Mobile Hamburger */}
               <IdleMount fallback={<div className="w-9 h-9 shrink-0 md:hidden" />}>

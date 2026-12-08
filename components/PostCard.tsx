@@ -95,7 +95,7 @@ export default function PostCard({ post, config }: PostCardProps) {
 
       {/* Excerpt */}
       {showExcerpt && excerpt && (
-        <p className="text-sm leading-relaxed text-[var(--text-color)]/85 mb-4 text-justify line-clamp-3">
+        <p className="text-sm leading-relaxed text-[color-mix(in_srgb,var(--text-color)_85%,transparent)] mb-4 text-justify line-clamp-3">
           {excerpt}
         </p>
       )}

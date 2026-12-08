@@ -32,11 +32,59 @@ export type LinkStyle = 'always' | 'hover' | 'none'
 export type AnimationSpeed = 'fast' | 'normal' | 'slow'
 export type CodeTheme = 'github' | 'one-dark' | 'monokai' | 'none'
 
+// ============================================================
+// 配色方案：内置模板 + 自定义覆盖
+// ============================================================
+/** 内置配色方案模板 id，与 lib/color-presets.ts 中的预设一一对应 */
+export type ColorSchemePreset =
+  | 'next'
+  | 'mint'
+  | 'ocean'
+  | 'purple'
+  | 'rose'
+  | 'forest'
+  | 'sand'
+  | 'midnight'
+
+/**
+ * 自定义配色覆盖：键为友好名称，值为合法 CSS 颜色（hex / rgb / 命名色）。
+ * 覆盖会同时作用于亮色与暗色模式（在所选模板之上叠加）。
+ */
+export const CUSTOM_COLOR_KEYS = {
+  accent: '--accent-color',
+  primary: '--primary-color',
+  primaryHover: '--primary-hover',
+  bg: '--bg-color',
+  text: '--text-color',
+  heading: '--heading-color',
+  card: '--secondary-bg',
+  border: '--border-color',
+  borderLight: '--border-light',
+  muted: '--muted-color',
+  link: '--link-color',
+  linkHover: '--link-hover',
+  codeBg: '--code-bg',
+  codeColor: '--code-color',
+  blockquoteBg: '--blockquote-bg',
+  blockquoteBorder: '--blockquote-border',
+  tocBg: '--toc-bg',
+} as const
+
+export type CustomColors = Partial<Record<keyof typeof CUSTOM_COLOR_KEYS, string>>
+
 export interface ThemeConfig {
   layout: ThemeLayout
   scheme: ThemeScheme
   primaryColor: string
   accentColor: string
+  /** 配色方案模板，默认 next（经典 NexT 橙） */
+  colorScheme: ColorSchemePreset
+  /** 自定义配色覆盖（叠加在所选模板之上，亮/暗模式同时生效） */
+  colors?: CustomColors
+  /** 顶栏 / 头部背景透明度 0-100，越大越不透明（默认 85） */
+  headerOpacity: number
+  /** 下拉菜单 / 抽屉 / 弹层等面板背景透明度 0-100（默认 92） */
+  panelOpacity: number
   showToc: boolean
   tocCollapsed: boolean
   showBackToTop: boolean
@@ -263,6 +311,10 @@ export async function getConfig(): Promise<BlogConfig> {
       scheme: 'auto',
       primaryColor: '#222',
       accentColor: '#fc6423',
+      colorScheme: 'next',
+      colors: {},
+      headerOpacity: 85,
+      panelOpacity: 92,
       showToc: true,
       tocCollapsed: false,
       showBackToTop: true,

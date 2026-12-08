@@ -59,7 +59,7 @@ export default async function LinksPage() {
                     {link.description}
                   </div>
                 )}
-                <div className="text-xs text-[var(--muted-color)]/70 mt-1.5 truncate">
+                <div className="text-xs text-[color-mix(in_srgb,var(--muted-color)_70%,transparent)] mt-1.5 truncate">
                   {link.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
                 </div>
               </div>

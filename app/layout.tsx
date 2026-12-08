@@ -10,7 +10,8 @@ import CursorGlow from '@/components/CursorGlow'
 import ScrollReveal from '@/components/ScrollReveal'
 import CustomScripts from '@/components/CustomScripts'
 import CustomHtml from '@/components/CustomHtml'
-import { getConfig, type BlogConfig, type ThemeLayout } from '@/lib/config'
+import { getConfig, type BlogConfig, type ThemeLayout, CUSTOM_COLOR_KEYS, type CustomColors } from '@/lib/config'
+import { getPalette, PRESET_LIST } from '@/lib/color-presets'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -24,17 +25,76 @@ const inter = Inter({
 
 // ============================================================
 // 根据主题配置生成动态 CSS 变量注入
+// 注入顺序（后者覆盖前者）：
+//   1) globals.css 默认值（next 模板）
+//   2) 所选配色模板（colorScheme）的亮 / 暗变量
+//   3) 兼容旧字段 primaryColor / accentColor
+//   4) 自定义配色覆盖（theme.colors）
+//   5) 所有模板的 .scheme-* 运行时类（供顶栏选择器实时切换）
 // ============================================================
+function clamp(n: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, n))
+}
+
+function emitVars(vars: Record<string, string>, indent = '  ') {
+  return Object.entries(vars)
+    .map(([k, v]) => `${indent}${k}: ${v};`)
+    .join('\n')
+}
+
 function buildThemeCss(config: BlogConfig): string {
   const { theme } = config
-  return `
-    :root {
-      --primary-color: ${theme.primaryColor};
-      --accent-color: ${theme.accentColor};
-      --link-hover: ${theme.accentColor};
-      --blockquote-border: ${theme.accentColor};
+  const palette = getPalette(theme.colorScheme)
+  const headerOpacity = clamp(theme.headerOpacity, 0, 100)
+  const panelOpacity = clamp(theme.panelOpacity, 0, 100)
+  const parts: string[] = []
+
+  // 透明度与毛玻璃强度（顶栏 / 菜单共用）
+  parts.push(
+    `:root {\n  --header-opacity: ${headerOpacity};\n  --panel-opacity: ${panelOpacity};\n  --glass-blur: 12px;\n}`
+  )
+
+  // 所选配色模板
+  parts.push(`:root {\n${emitVars(palette.light)}\n}`)
+  parts.push(`.dark {\n${emitVars(palette.dark)}\n}`)
+
+  // 兼容旧字段 primaryColor / accentColor（覆盖模板，亮暗同时生效）
+  const legacy: Record<string, string> = {}
+  if (theme.primaryColor) {
+    legacy['--primary-color'] = theme.primaryColor
+    legacy['--link-color'] = theme.primaryColor
+  }
+  if (theme.accentColor) {
+    legacy['--accent-color'] = theme.accentColor
+    legacy['--link-hover'] = theme.accentColor
+    legacy['--blockquote-border'] = theme.accentColor
+  }
+  if (Object.keys(legacy).length) {
+    parts.push(`:root {\n${emitVars(legacy)}\n}`)
+    parts.push(`.dark {\n${emitVars(legacy)}\n}`)
+  }
+
+  // 自定义配色覆盖（亮暗同时生效）
+  if (theme.colors && Object.keys(theme.colors).length) {
+    const custom: Record<string, string> = {}
+    for (const [k, v] of Object.entries(theme.colors)) {
+      const cssVar = CUSTOM_COLOR_KEYS[k as keyof CustomColors]
+      if (cssVar && v) custom[cssVar] = v
     }
-  `
+    if (Object.keys(custom).length) {
+      parts.push(`:root {\n${emitVars(custom)}\n}`)
+      parts.push(`.dark {\n${emitVars(custom)}\n}`)
+    }
+  }
+
+  // 运行时可切换的所有模板类（顶栏配色选择器实时切换，特异性高于 :root）
+  for (const meta of PRESET_LIST) {
+    const p = getPalette(meta.id)
+    parts.push(`.scheme-${meta.id} {\n${emitVars(p.light)}\n}`)
+    parts.push(`.dark.scheme-${meta.id} {\n${emitVars(p.dark)}\n}`)
+  }
+
+  return parts.join('\n')
 }
 
 // ============================================================
@@ -100,6 +160,13 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: buildThemeCss(config) }}
           id="theme-css-vars"
         />
+        {/* 配色方案无闪烁：首屏绘制前应用用户上次选择的 scheme 类 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var s=localStorage.getItem('color-scheme');if(s){document.documentElement.classList.add('scheme-'+s);}}catch(e){}})();",
+          }}
+        />
         {/* RSS 订阅声明 */}
         <link
           rel="alternate"
@@ -118,7 +185,7 @@ export default async function RootLayout({
         className={`${inter.variable} font-sans antialiased ${layoutClass} ${codeThemeClass} ${linkClass}`}
       >
         <CustomHtml blocks={config.custom?.html} position="bodyStart" />
-        <ThemeProvider initialScheme={config.theme.scheme}>
+        <ThemeProvider initialScheme={config.theme.scheme} initialPalette={config.theme.colorScheme}>
           <div className="min-h-screen flex flex-col bg-[var(--bg-color)] text-[var(--text-color)]">
             <Header />
             <div className={`${radiusClass} flex-1 w-full main-container mx-auto px-4 sm:px-6 lg:px-8 py-8`}>

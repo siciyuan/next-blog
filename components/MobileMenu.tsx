@@ -35,7 +35,7 @@ export default function MobileMenu({ items, badges }: MobileMenuProps) {
             onClick={() => setOpen(false)}
           />
           {/* 下拉抽屉 */}
-          <div className="mobile-nav-panel fixed left-0 right-0 top-16 z-40 bg-[var(--bg-color)]/95 backdrop-blur-md border-b border-[var(--border-color)] shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto">
+          <div className="mobile-nav-panel glass-panel fixed left-0 right-0 top-16 z-40 border-b border-[var(--border-color)] shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto">
             <nav className="py-3">
               <NavLinks
                 variant="mobile"

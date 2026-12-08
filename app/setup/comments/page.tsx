@@ -78,7 +78,7 @@ export default function GiscusWizardPage() {
           <div key={f.key}>
             <label className="block text-xs font-medium text-[var(--muted-color)] mb-1.5">
               {f.label}
-              {f.help && <span className="ml-1 text-[var(--muted-color)]/70">— {f.help}</span>}
+              {f.help && <span className="ml-1 text-[color-mix(in_srgb,var(--muted-color)_70%,transparent)]">— {f.help}</span>}
             </label>
             <input
               type="text"

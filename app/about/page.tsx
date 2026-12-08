@@ -71,7 +71,7 @@ export default async function AboutPage() {
               </p>
             )}
             {config.site.description && (
-              <p className="text-sm text-[var(--text-color)]/85 leading-relaxed mb-4">
+              <p className="text-sm text-[color-mix(in_srgb,var(--text-color)_85%,transparent)] leading-relaxed mb-4">
                 {config.site.description}
               </p>
             )}

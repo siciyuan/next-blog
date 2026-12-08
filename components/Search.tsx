@@ -82,7 +82,7 @@ export default function Search({ posts, placeholder = '搜索文章...', hotkey 
       onClick={() => setIsOpen(false)}
     >
       <div
-        className="w-full max-w-xl bg-[var(--secondary-bg)] card-radius-medium shadow-2xl border border-[var(--border-color)] overflow-hidden"
+        className="w-full max-w-xl glass-panel card-radius-medium shadow-2xl border border-[var(--border-color)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2 p-3 border-b border-[var(--border-color)]">

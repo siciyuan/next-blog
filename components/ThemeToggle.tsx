@@ -37,7 +37,7 @@ export default function ThemeToggle() {
 
       {open && (
         <div
-          className="absolute right-0 mt-2 w-40 overflow-hidden rounded-lg bg-[var(--secondary-bg)] border border-[var(--border-color)] shadow-xl z-50 py-1"
+          className="absolute right-0 mt-2 w-40 overflow-hidden rounded-lg glass-panel border border-[var(--border-color)] shadow-xl z-50 py-1"
           onMouseDown={(e) => e.preventDefault()}
         >
           {cycles.map((c) => (

@@ -226,7 +226,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
                     <div className="text-sm font-semibold mb-1" style={{ color: 'var(--accent-color)' }}>
                       版权声明
                     </div>
-                    <div className="text-sm text-[var(--text-color)]/85 leading-relaxed">
+                    <div className="text-sm text-[color-mix(in_srgb,var(--text-color)_85%,transparent)] leading-relaxed">
                       {postConf.copyrightText}
                     </div>
                   </div>

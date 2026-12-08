@@ -57,7 +57,7 @@ export default async function Home() {
           )}
 
           {config.site.description && (
-            <p className="text-sm text-[var(--text-color)]/75 mb-6 leading-relaxed">
+            <p className="text-sm text-[color-mix(in_srgb,var(--text-color)_75%,transparent)] mb-6 leading-relaxed">
               {config.site.description}
             </p>
           )}
