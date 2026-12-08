@@ -1,6 +1,7 @@
 import { getArchiveData, getAllPosts } from '@/lib/posts'
 import ArchiveTimeline from '@/components/ArchiveTimeline'
 import { getConfig } from '@/lib/config'
+import T from '@/components/T'
 import { CalendarDays, BarChart } from 'lucide-react'
 
 export async function generateMetadata() {
@@ -8,6 +9,7 @@ export async function generateMetadata() {
   return {
     title: `归档 - ${config.site.title}`,
     description: `文章归档 - ${config.site.title}`,
+    alternates: { canonical: '/archives/' },
   }
 }
 
@@ -25,11 +27,13 @@ export default async function ArchivesPage() {
         >
           <span className="inline-block w-1 h-8 bg-[var(--accent-color)] rounded-sm" />
           <CalendarDays size={28} className="text-[var(--accent-color)]" />
-          文章归档
+          <T zh="文章归档" en="Archives" />
         </h1>
         <p className="text-sm text-[var(--muted-color)]">
-          共有 <span className="font-semibold text-[var(--accent-color)]">{totalPosts}</span> 篇文章，
-          跨越 <span className="font-semibold text-[var(--accent-color)]">{totalYears}</span> 个年份
+          <T zh="共有" en="" /> <span className="font-semibold text-[var(--accent-color)]">{totalPosts}</span>{' '}
+          <T zh="篇文章" en="posts" />，<T zh="跨越" en="" />{' '}
+          <span className="font-semibold text-[var(--accent-color)]">{totalYears}</span>{' '}
+          <T zh="个年份" en="years" />
         </p>
 
         {/* 统计卡片 */}
@@ -46,7 +50,7 @@ export default async function ArchivesPage() {
                 </div>
                 <div className="text-2xl font-bold" style={{ color: 'var(--heading-color)' }}>
                   {count}
-                  <span className="text-xs font-normal text-[var(--muted-color)] ml-1">篇</span>
+                  <span className="text-xs font-normal text-[var(--muted-color)] ml-1"><T zh="篇" en="posts" /></span>
                 </div>
               </div>
             )

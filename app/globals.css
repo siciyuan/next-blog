@@ -108,6 +108,19 @@ body {
   color: #fff;
 }
 
+/* ============================================================
+   多语言：<T> 同时渲染中/英两份，按 <html data-locale> 显隐
+   ============================================================ */
+.i18n-en {
+  display: none;
+}
+html[data-locale='en'] .i18n-en {
+  display: inline;
+}
+html[data-locale='en'] .i18n-zh {
+  display: none;
+}
+
 /* 链接默认样式（NexT 风格：下划线效果） */
 a {
   color: var(--link-color);
@@ -1180,11 +1193,20 @@ a:hover {
 }
 
 .search-result-item {
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .search-result-item:hover {
-  background: color-mix(in srgb, var(--accent-color) 8%, transparent) !important;
+  background: color-mix(in srgb, var(--accent-color) 14%, transparent) !important;
+  box-shadow: inset 3px 0 0 var(--accent-color);
+}
+
+/* 搜索结果中命中的关键词 */
+.search-hit {
+  background: color-mix(in srgb, var(--accent-color) 26%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
 }
 
 /* ============================================================

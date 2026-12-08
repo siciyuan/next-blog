@@ -2,16 +2,19 @@
 
 import { Sun, Moon, Monitor } from 'lucide-react'
 import { useTheme } from './ThemeProvider'
+import { useLocale } from './useLocale'
 import { useState } from 'react'
 
 export default function ThemeToggle() {
   const { theme, scheme, setScheme } = useTheme()
+  const { locale } = useLocale()
   const [open, setOpen] = useState(false)
+  const t = (zh: string, en: string) => (locale === 'zh' ? zh : en)
 
   const cycles = [
-    { s: 'auto' as const, label: '跟随系统', icon: <Monitor size={15} /> },
-    { s: 'light' as const, label: '亮色模式', icon: <Sun size={15} /> },
-    { s: 'dark' as const, label: '暗色模式', icon: <Moon size={15} /> },
+    { s: 'auto' as const, label: t('跟随系统', 'System'), icon: <Monitor size={15} /> },
+    { s: 'light' as const, label: t('亮色模式', 'Light'), icon: <Sun size={15} /> },
+    { s: 'dark' as const, label: t('暗色模式', 'Dark'), icon: <Moon size={15} /> },
   ]
 
   const currentIcon =
@@ -29,8 +32,8 @@ export default function ThemeToggle() {
         onClick={() => setOpen((o) => !o)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         className="p-2 rounded-lg hover:bg-[var(--border-color)] transition-colors text-[var(--text-color)]"
-        aria-label="切换主题"
-        title="切换主题"
+        aria-label={t('切换主题', 'Toggle theme')}
+        title={t('切换主题', 'Toggle theme')}
       >
         {currentIcon}
       </button>

@@ -11,6 +11,7 @@ export async function generateMetadata() {
   return {
     title: `全部分类 - ${config.site.title}`,
     description: `浏览所有文章分类 - ${config.site.title}`,
+    alternates: { canonical: '/categories/' },
   }
 }
 

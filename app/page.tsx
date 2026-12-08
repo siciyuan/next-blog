@@ -1,4 +1,5 @@
 import PostList from '@/components/PostList'
+import T from '@/components/T'
 import { getAllPosts, getAllTags, getAllCategories } from '@/lib/posts'
 import { getConfig } from '@/lib/config'
 import Link from 'next/link'
@@ -40,7 +41,7 @@ export default async function Home() {
         <div className="relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium mb-4 text-[var(--accent-color)] bg-[color-mix(in_srgb,var(--accent-color)_12%,transparent)]">
             <Sparkles size={12} />
-            欢迎来到 {config.site.title}
+            <T zh="欢迎来到" en="Welcome to" /> {config.site.title}
           </div>
 
           <h1
@@ -69,7 +70,7 @@ export default async function Home() {
               className="hero-stats-card flex flex-col gap-0.5 p-3 rounded-lg bg-[var(--bg-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_10%,var(--bg-color))] transition-colors border border-[var(--border-light)]"
             >
               <div className="flex items-center gap-1 text-[var(--accent-color)] text-xs">
-                <Archive size={12} /> 文章
+                <Archive size={12} /> <T zh="文章" en="Posts" />
               </div>
               <div className="text-xl font-bold" style={{ color: 'var(--heading-color)' }}>
                 {posts.length}
@@ -80,7 +81,7 @@ export default async function Home() {
               className="hero-stats-card flex flex-col gap-0.5 p-3 rounded-lg bg-[var(--bg-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_10%,var(--bg-color))] transition-colors border border-[var(--border-light)]"
             >
               <div className="flex items-center gap-1 text-[var(--accent-color)] text-xs">
-                <FolderOpen size={12} /> 分类
+                <FolderOpen size={12} /> <T zh="分类" en="Categories" />
               </div>
               <div className="text-xl font-bold" style={{ color: 'var(--heading-color)' }}>
                 {categories.length}
@@ -91,7 +92,7 @@ export default async function Home() {
               className="hero-stats-card flex flex-col gap-0.5 p-3 rounded-lg bg-[var(--bg-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_10%,var(--bg-color))] transition-colors border border-[var(--border-light)]"
             >
               <div className="flex items-center gap-1 text-[var(--accent-color)] text-xs">
-                <Hash size={12} /> 标签
+                <Hash size={12} /> <T zh="标签" en="Tags" />
               </div>
               <div className="text-xl font-bold" style={{ color: 'var(--heading-color)' }}>
                 {tags.length}
@@ -109,13 +110,13 @@ export default async function Home() {
             style={{ color: 'var(--heading-color)' }}
           >
             <span className="inline-block w-1 h-5 bg-[var(--accent-color)] rounded-sm" />
-            最新文章
+            <T zh="最新文章" en="Latest Posts" />
           </h2>
           <Link
             href="/archives/"
             className="text-sm text-[var(--muted-color)] hover:text-[var(--accent-color)] transition-colors"
           >
-            查看全部 →
+            <T zh="查看全部 →" en="View all →" />
           </Link>
         </div>
         <PostList posts={posts} postsPerPage={config.theme.postsPerPage} />

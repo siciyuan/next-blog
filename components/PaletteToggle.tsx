@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Palette, Check, Sparkles } from 'lucide-react'
 import { useTheme } from './ThemeProvider'
+import { useLocale } from './useLocale'
 import { PRESET_LIST } from '@/lib/color-presets'
 import type { ColorSchemePreset } from '@/lib/config'
 
@@ -14,11 +15,13 @@ import type { ColorSchemePreset } from '@/lib/config'
  */
 export default function PaletteToggle() {
   const { palette, setPalette } = useTheme()
+  const { locale } = useLocale()
   const [open, setOpen] = useState(false)
+  const zh = locale === 'zh'
 
   const rows: { id: ColorSchemePreset | null; name: string; swatch?: string }[] = [
-    { id: null, name: '跟随站点配置' },
-    ...PRESET_LIST,
+    { id: null, name: zh ? '跟随站点配置' : 'Follow site default' },
+    ...PRESET_LIST.map((p) => ({ id: p.id, name: zh ? p.name : p.nameEn, swatch: p.swatch })),
   ]
 
   return (
@@ -27,8 +30,8 @@ export default function PaletteToggle() {
         onClick={() => setOpen((o) => !o)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         className="p-2 rounded-lg hover:bg-[var(--border-color)] transition-colors text-[var(--text-color)]"
-        aria-label="切换配色方案"
-        title="配色方案"
+        aria-label={zh ? '切换配色方案' : 'Switch color scheme'}
+        title={zh ? '配色方案' : 'Color scheme'}
       >
         <Palette size={17} />
       </button>

@@ -7,12 +7,15 @@ import remarkGfm from 'remark-gfm'
 import MarkdownContent from '@/components/MarkdownContent'
 import { getConfig } from '@/lib/config'
 import { User, Mail, Globe } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import T from '@/components/T'
 
 export async function generateMetadata() {
   const config = await getConfig()
   return {
     title: `关于 - ${config.site.title}`,
     description: `关于 ${config.site.author} - ${config.site.subtitle}`,
+    alternates: { canonical: '/about/' },
   }
 }
 
@@ -46,16 +49,29 @@ export default async function AboutPage() {
         />
 
         <div className="relative z-10 flex flex-col sm:flex-row items-center gap-6">
-          {/* Avatar */}
+          {/* Avatar：必须用 .avatar-frame(.is-round) + 内层 .avatar 结构，
+              圆形由 `.avatar-frame.is-round .avatar { border-radius: 50% }` 提供；
+              直接给 .avatar 加 rounded 类不会生效（此前头像因此变方）。 */}
           <div
-            className={`avatar ${config.site.avatarRounded !== false ? 'rounded' : ''} ${config.site.avatarAnimate !== false ? 'animate' : ''} shrink-0 shadow-lg border-4 border-white dark:border-[var(--border-color)]`}
+            className={`avatar-frame ${config.site.avatarRounded !== false ? 'is-round' : ''} ${config.site.avatarAnimate !== false ? 'is-animate' : ''} shrink-0 shadow-lg`}
             style={{ width: 140, height: 140 }}
           >
-            {config.site.avatar ? (
-              <img src={config.site.avatar} alt={config.site.author} />
-            ) : (
-              <div className="avatar-placeholder text-5xl">{config.site.author.charAt(0)}</div>
-            )}
+            <div
+              className="avatar border-4 border-white dark:border-[var(--border-color)]"
+              style={{ '--avatar-tx': `${config.site.avatarOffsetX || 0}px` } as CSSProperties}
+            >
+              {config.site.avatar ? (
+                <img
+                  src={config.site.avatar}
+                  alt={config.site.author}
+                  width={140}
+                  height={140}
+                  decoding="async"
+                />
+              ) : (
+                <div className="avatar-placeholder text-5xl">{config.site.author.charAt(0)}</div>
+              )}
+            </div>
           </div>
 
           <div className="flex-1 min-w-0 text-center sm:text-left">
@@ -83,7 +99,7 @@ export default async function AboutPage() {
                   href={config.social.find((s) => s.icon === 'email' || s.icon === 'mail')!.url}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--bg-color)] border border-[var(--border-light)] hover:border-[var(--accent-color)] text-[var(--text-color)] hover:text-[var(--accent-color)] transition-colors"
                 >
-                  <Mail size={14} /> 联系我
+                  <Mail size={14} /> <T zh="联系我" en="Contact" />
                 </a>
               )}
               {config.social.find((s) => s.icon === 'github') && (
@@ -97,7 +113,7 @@ export default async function AboutPage() {
                 </a>
               )}
               {config.site.url && (
-                <LinkLike href={config.site.url} label="个人主页" />
+                <LinkLike href={config.site.url} zh="个人主页" en="Homepage" />
               )}
             </div>
           </div>
@@ -112,7 +128,7 @@ export default async function AboutPage() {
   )
 }
 
-function LinkLike({ href, label }: { href: string; label: string }) {
+function LinkLike({ href, zh, en }: { href: string; zh: string; en: string }) {
   return (
     <a
       href={href}
@@ -120,7 +136,7 @@ function LinkLike({ href, label }: { href: string; label: string }) {
       rel="noopener noreferrer"
       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--bg-color)] border border-[var(--border-light)] hover:border-[var(--accent-color)] text-[var(--text-color)] hover:text-[var(--accent-color)] transition-colors"
     >
-      <User size={14} /> {label}
+      <User size={14} /> <T zh={zh} en={en} />
     </a>
   )
 }

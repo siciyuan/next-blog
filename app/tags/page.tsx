@@ -9,6 +9,7 @@ export async function generateMetadata() {
   return {
     title: `全部标签 - ${config.site.title}`,
     description: `浏览所有文章标签 - ${config.site.title}`,
+    alternates: { canonical: '/tags/' },
   }
 }
 

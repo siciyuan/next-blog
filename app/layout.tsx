@@ -12,6 +12,8 @@ import CustomScripts from '@/components/CustomScripts'
 import CustomHtml from '@/components/CustomHtml'
 import { getConfig, type BlogConfig, type ThemeLayout, CUSTOM_COLOR_KEYS, type CustomColors } from '@/lib/config'
 import { getPalette, PRESET_LIST } from '@/lib/color-presets'
+import { resolveLocale } from '@/lib/i18n'
+import { siteBase, ogLocale, siteJsonLd } from '@/lib/seo'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -112,25 +114,54 @@ function layoutDirection(layout: ThemeLayout, sidebarPosition: 'left' | 'right')
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getConfig()
+  const base = siteBase(config)
+  const ogImage = config.site.avatar ? [{ url: config.site.avatar, alt: config.site.title }] : undefined
   return {
+    // metadataBase 让所有相对 OG / canonical / 图标地址自动补全为绝对 URL
+    metadataBase: new URL(`${base}/`),
     title: {
       default: config.site.title,
       template: `%s | ${config.site.title}`,
     },
     description: config.site.description,
     keywords: config.site.keywords,
-    authors: [{ name: config.site.author }],
+    authors: [{ name: config.site.author, url: `${base}/` }],
+    creator: config.site.author,
+    publisher: config.site.author,
+    applicationName: config.site.title,
+    generator: 'Next.js',
+    referrer: 'origin-when-cross-origin',
+    alternates: {
+      canonical: '/',
+      types: { 'application/rss+xml': '/rss.xml' },
+    },
     openGraph: {
       title: config.site.title,
       description: config.site.description,
       type: 'website',
       siteName: config.site.title,
+      url: `${base}/`,
+      locale: ogLocale(config.site.language),
+      images: ogImage,
     },
     twitter: {
       card: 'summary_large_image',
       title: config.site.title,
       description: config.site.description,
+      images: config.site.avatar ? [config.site.avatar] : undefined,
     },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+      },
+    },
+    formatDetection: { email: false, address: false, telephone: false },
     icons: config.site.favicon ? [{ rel: 'icon', url: config.site.favicon }] : undefined,
   }
 }
@@ -142,6 +173,7 @@ export default async function RootLayout({
 }>) {
   const config = await getConfig()
   const layoutClass = `layout-${config.theme.layout}`
+  const locale = resolveLocale(config.site.language)
   const radiusClass = `card-radius-${config.theme.cardRadius}`
   const codeThemeClass = `code-theme-${config.theme.codeTheme}`
   const directionClass = layoutDirection(config.theme.layout, config.sidebar.position)
@@ -153,7 +185,7 @@ export default async function RootLayout({
       : ''
 
   return (
-    <html lang={config.site.language} suppressHydrationWarning>
+    <html lang={config.site.language} data-locale={locale} suppressHydrationWarning>
       <head>
         {/* 动态主题色变量 */}
         <style
@@ -165,6 +197,13 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{
             __html:
               "(function(){try{var s=localStorage.getItem('color-scheme');if(s){document.documentElement.classList.add('scheme-'+s);}}catch(e){}})();",
+          }}
+        />
+        {/* 语言无闪烁：首屏绘制前应用用户上次选择的界面语言 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var l=localStorage.getItem('locale');if(l==='en'||l==='zh'){document.documentElement.setAttribute('data-locale',l);document.documentElement.lang=l==='zh'?'zh-CN':'en';}}catch(e){}})();",
           }}
         />
         {/* RSS 订阅声明 */}
@@ -180,6 +219,11 @@ export default async function RootLayout({
         )}
         {/* 自定义外部 CSS */}
         {config.customCss && <link rel="stylesheet" href={config.customCss} />}
+        {/* 站点结构化数据（WebSite + Person） */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd(config)) }}
+        />
       </head>
       <body
         className={`${inter.variable} font-sans antialiased ${layoutClass} ${codeThemeClass} ${linkClass}`}

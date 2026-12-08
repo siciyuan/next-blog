@@ -2,6 +2,7 @@ import { getConfig } from '@/lib/config'
 import Link from 'next/link'
 import { Github, Twitter, Mail, Rss, Globe, MessageCircle, BookOpen, Instagram, Linkedin, Facebook, Youtube } from 'lucide-react'
 import { SiteCounter } from './Counter'
+import T from './T'
 
 const iconMap: Record<string, React.ReactNode> = {
   github: <Github size={15} />,
@@ -75,7 +76,7 @@ export default async function Footer() {
               )}
               {footer.powered && (
                 <>
-                  由{' '}
+                  <T zh="由" en="Powered by" />{' '}
                   <a
                     href="https://nextjs.org"
                     target="_blank"
@@ -84,7 +85,7 @@ export default async function Footer() {
                   >
                     Next.js
                   </a>{' '}
-                  强力驱动
+                  <span className="i18n-zh">强力驱动</span>
                 </>
               )}
             </div>

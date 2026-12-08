@@ -98,20 +98,23 @@ function highlightYaml(escaped: string): string {
 /** 通用分词高亮（js/ts/python/bash/css 等） */
 function highlightGeneric(raw: string, langKey: string): string {
   const keywords = KEYWORDS[langKey] || []
-  const kwGroup = keywords.length
-    ? `|\\b(?:${keywords.map((k) => k.replace(/ /g, '\\s+')).join('|')})\\b`
+  // 关键：全部使用具名捕获组。此前关键字用的是非捕获组 (?:...)，
+  // 匹配到的关键字没有任何捕获组承接 → 循环里既不输出也不回退，
+  // 导致 const / function / return 等关键字被整体「吞掉」，看起来就像没高亮。
+  const kwAlt = keywords.length
+    ? `|\\b(?<kw>${keywords.map((k) => k.replace(/ /g, '\\s+')).join('|')})\\b`
     : ''
   const hashCom = HASH_COMMENT_LANGS.has(langKey) ? `|#[^\\n]*` : ''
-  const cssSel = langKey === 'css' ? `|[.#][\\w-]+` : ''
+  const selAlt = langKey === 'css' ? `|(?<sel>[.#][\\w-]+)` : ''
 
   const master = new RegExp(
-    `(\\/\\*[\\s\\S]*?\\*\\/|\\/\\/[^\\n]*${hashCom})` + // 1 注释
-      `|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`(?:[^\`\\\\]|\\\\.)*\`)` + // 2 字符串
-      `|\\b(\\d+(?:\\.\\d+)?)\\b` + // 3 数字
-      `|\\b(true|false|null|undefined|this|super|None|True|False)\\b` + // 4 字面量
-      kwGroup + // 5 关键字
-      cssSel + // 6 CSS 选择器
-      `|([A-Za-z_$][\\w$]*)(?=\\s*\\()`, // 7 函数调用
+    `(?<com>\\/\\*[\\s\\S]*?\\*\\/|\\/\\/[^\\n]*${hashCom})` + // 注释
+      `|(?<str>"(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`(?:[^\`\\\\]|\\\\.)*\`)` + // 字符串
+      `|\\b(?<num>\\d+(?:\\.\\d+)?)\\b` + // 数字
+      `|\\b(?<lit>true|false|null|undefined|this|super|None|True|False)\\b` + // 字面量
+      kwAlt + // 关键字
+      selAlt + // CSS 选择器
+      `|(?<fn>[A-Za-z_$][\\w$]*)(?=\\s*\\()`, // 函数调用
     'g'
   )
 
@@ -120,13 +123,15 @@ function highlightGeneric(raw: string, langKey: string): string {
   let m: RegExpExecArray | null
   while ((m = master.exec(raw)) !== null) {
     out += emit(null, raw.slice(last, m.index))
-    if (m[1]) out += emit('tok-com', m[1])
-    else if (m[2]) out += emit('tok-str', m[2])
-    else if (m[3]) out += emit('tok-num', m[3])
-    else if (m[4]) out += emit('tok-lit', m[4])
-    else if (m[5]) out += emit('tok-kw', m[5])
-    else if (m[6]) out += emit('tok-tag', m[6]) // css 选择器复用 tag 色
-    else if (m[7]) out += emit('tok-fn', m[7])
+    const g = m.groups || {}
+    if (g.com) out += emit('tok-com', g.com)
+    else if (g.str) out += emit('tok-str', g.str)
+    else if (g.num) out += emit('tok-num', g.num)
+    else if (g.lit) out += emit('tok-lit', g.lit)
+    else if (g.kw) out += emit('tok-kw', g.kw)
+    else if (g.sel) out += emit('tok-tag', g.sel) // css 选择器复用 tag 色
+    else if (g.fn) out += emit('tok-fn', g.fn)
+    else out += emit(null, m[0]) // 兜底：任何已匹配字符都不可丢弃
     last = m.index + m[0].length
   }
   out += emit(null, raw.slice(last))

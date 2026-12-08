@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Menu as MenuIcon, X as XIcon } from 'lucide-react'
 import NavLinks, { type NavLinkItem } from './NavLinks'
+import { useLocale } from './useLocale'
 
 interface MobileMenuProps {
   items: NavLinkItem[]
@@ -15,12 +16,14 @@ interface MobileMenuProps {
  */
 export default function MobileMenu({ items, badges }: MobileMenuProps) {
   const [open, setOpen] = useState(false)
+  const { locale } = useLocale()
+  const zh = locale === 'zh'
 
   return (
     <div className="md:hidden">
       <button
         onClick={() => setOpen((o) => !o)}
-        aria-label={open ? '关闭菜单' : '打开菜单'}
+        aria-label={open ? (zh ? '关闭菜单' : 'Close menu') : zh ? '打开菜单' : 'Open menu'}
         aria-expanded={open}
         className="p-2 rounded-lg hover:bg-[var(--border-color)] transition-colors text-[var(--text-color)]"
       >

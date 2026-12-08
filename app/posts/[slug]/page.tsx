@@ -13,6 +13,7 @@ import Toc from '@/components/Toc'
 import IdleMount from '@/components/IdleMount'
 import { PageCounter } from '@/components/Counter'
 import { formatDate } from '@/lib/utils'
+import { absUrl, ogLocale, postJsonLd } from '@/lib/seo'
 
 // 非首屏关键交互组件用 dynamic(ssr:false)：
 // SSR 阶段不输出这些组件的 JS/DOM，首屏水合不会执行它们的 effect，
@@ -53,22 +54,37 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const post = await getPostBySlug(params.slug)
   const config = await getConfig()
   if (!post) return { title: 'Not Found' }
+  const canonical = `/posts/${post.slug}/`
+  const images = post.cover ? [{ url: absUrl(post.cover, config), alt: post.title }] : undefined
   return {
     title: post.title,
     description: post.excerpt,
+    keywords: [...post.tags, ...post.categories],
+    alternates: { canonical },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, 'max-image-preview': 'large' as const },
+    },
     openGraph: {
       title: post.title,
       description: post.excerpt,
       type: 'article',
-      images: post.cover ? [post.cover] : undefined,
+      url: absUrl(canonical, config),
+      siteName: config.site.title,
+      locale: ogLocale(config.site.language),
+      publishedTime: post.date,
+      modifiedTime: post.updated || post.date,
+      authors: [config.site.author],
+      tags: [...post.tags, ...post.categories],
+      images,
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.excerpt,
-      images: post.cover ? [post.cover] : undefined,
+      images: post.cover ? [absUrl(post.cover, config)] : undefined,
     },
-    keywords: [...post.tags, ...post.categories],
   }
 }
 
@@ -118,6 +134,11 @@ export default async function PostPage({ params }: { params: { slug: string } })
 
   return (
     <>
+      {/* 文章结构化数据（BlogPosting），利于搜索引擎富结果 */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(postJsonLd(config, post)) }}
+      />
       {/* 客户端增强：阅读进度条 + 代码复制按钮（空闲期挂载，不占 TBT 预算） */}
       <IdleMount fallback={null}>
         <PostEffects

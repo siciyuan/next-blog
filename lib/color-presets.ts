@@ -9,6 +9,8 @@ export interface PresetMeta {
   id: ColorSchemePreset
   /** 选择器中展示的中文名 */
   name: string
+  /** 选择器中展示的英文名 */
+  nameEn: string
   /** 取色器圆点用的代表色（一般为 accent） */
   swatch: string
 }
@@ -268,12 +270,12 @@ export function getPalette(id: ColorSchemePreset): { light: PaletteVars; dark: P
 
 /** 顶栏「配色方案」选择器展示用的有序列表 */
 export const PRESET_LIST: PresetMeta[] = [
-  { id: 'next', name: '经典橙', swatch: '#fc6423' },
-  { id: 'mint', name: '薄荷绿', swatch: '#10b981' },
-  { id: 'ocean', name: '海洋蓝', swatch: '#2563eb' },
-  { id: 'purple', name: '紫罗兰', swatch: '#7c3aed' },
-  { id: 'rose', name: '玫瑰粉', swatch: '#e11d48' },
-  { id: 'forest', name: '森林绿', swatch: '#15803d' },
-  { id: 'sand', name: '沙琥珀', swatch: '#d97706' },
-  { id: 'midnight', name: '午夜靛', swatch: '#22d3ee' },
+  { id: 'next', name: '经典橙', nameEn: 'Classic Orange', swatch: '#fc6423' },
+  { id: 'mint', name: '薄荷绿', nameEn: 'Mint', swatch: '#10b981' },
+  { id: 'ocean', name: '海洋蓝', nameEn: 'Ocean', swatch: '#2563eb' },
+  { id: 'purple', name: '紫罗兰', nameEn: 'Violet', swatch: '#7c3aed' },
+  { id: 'rose', name: '玫瑰粉', nameEn: 'Rose', swatch: '#e11d48' },
+  { id: 'forest', name: '森林绿', nameEn: 'Forest', swatch: '#15803d' },
+  { id: 'sand', name: '沙琥珀', nameEn: 'Sand', swatch: '#d97706' },
+  { id: 'midnight', name: '午夜靛', nameEn: 'Midnight', swatch: '#22d3ee' },
 ]

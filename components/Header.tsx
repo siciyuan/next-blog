@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import IdleMount from './IdleMount'
 import ThemeToggle from './ThemeToggle'
 import PaletteToggle from './PaletteToggle'
+import LocaleToggle from './LocaleToggle'
 import NavLinks, { type NavLinkItem } from './NavLinks'
 import HeaderShell from './HeaderShell'
 import {
@@ -94,6 +95,7 @@ export default async function Header() {
                   <Search posts={searchPosts} placeholder={config.search.placeholder} />
                 </IdleMount>
               )}
+              <LocaleToggle />
               <PaletteToggle />
               <ThemeToggle />
               {/* Mobile Hamburger */}
