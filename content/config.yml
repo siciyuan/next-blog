@@ -271,6 +271,8 @@ custom:
   #     defer: true
 
   # 原始 HTML 组件，position 可选 bodyStart / bodyEnd（默认 bodyEnd）
-  html: []
+  html:
+  - position: "bodyEnd" # 放在 body 的最底部，不影响首屏渲染
+    content: '<script>(function(){var el = document.createElement("script");el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?df587c531bd26055d363357d69e9b026b9780d4f7f384b348017edeb588cc9184a4d40de0dd5fa9b5c2c10f69a3b501dc430e831103b45ce33654fb9f95b006c";el.id = "ttzz";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(el, s);})(window)</script>'
   #   - position: "bodyEnd"
   #     content: '<div id="my-widget"></div>'
