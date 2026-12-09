@@ -5,6 +5,7 @@ import PostList from '@/components/PostList'
 import TagCloud from '@/components/TagCloud'
 import Link from 'next/link'
 import { FolderOpen, Hash } from 'lucide-react'
+import T from '@/components/T'
 
 export async function generateMetadata() {
   const config = await getConfig()
@@ -36,17 +37,17 @@ export default async function CategoriesIndexPage() {
         >
           <span className="inline-block w-1 h-8 bg-[var(--accent-color)] rounded-sm" />
           <FolderOpen size={28} className="text-[var(--accent-color)]" />
-          全部分类
+          <T zh="全部分类" en="All Categories" />
         </h1>
         <p className="text-sm text-[var(--muted-color)]">
-          共 <span className="font-semibold text-[var(--accent-color)]">{categories.length}</span> 个分类
+          <T zh="共" en="" /> <span className="font-semibold text-[var(--accent-color)]">{categories.length}</span> <T zh="个分类" en="categories" />
         </p>
       </header>
 
       {/* 分类墙 */}
       {enriched.length === 0 ? (
         <div className="text-center py-16 text-[var(--muted-color)] card-radius-medium bg-[var(--secondary-bg)] border border-[var(--border-color)]">
-          还没有任何分类，去文章中添加 <code>categories: [xxx]</code> front-matter 吧
+          <T zh="还没有任何分类，去文章中添加" en="No categories yet. Add" /> <code>categories: [xxx]</code> <T zh="front-matter 吧" en="to a post's front-matter" />
         </div>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -62,11 +63,11 @@ export default async function CategoriesIndexPage() {
                   <span className="truncate">{c.name}</span>
                 </div>
                 <span className="text-xs px-2 py-0.5 rounded-full bg-[color-mix(in_srgb,var(--accent-color)_12%,transparent)] text-[var(--accent-color)]">
-                  {c.count} 篇
+                  {c.count} <T zh="篇" en="posts" />
                 </span>
               </div>
               <p className="text-xs text-[var(--muted-color)]">
-                最近更新：{c.lastPostAt ? formatDateShort(c.lastPostAt) : '-'}
+                <T zh="最近更新：" en="Updated: " />{c.lastPostAt ? formatDateShort(c.lastPostAt) : '-'}
               </p>
             </Link>
           ))}

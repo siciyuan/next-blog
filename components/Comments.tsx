@@ -165,7 +165,7 @@ export default function Comments({ comments }: CommentsProps) {
   return (
     <section className="comments-section mt-10">
       <h3 className="sidebar-widget-title">
-        <MessageSquare size={15} /> 评论
+        <MessageSquare size={15} /> <span className="i18n-zh">评论</span><span className="i18n-en">Comments</span>
       </h3>
       <div ref={containerRef} className="comments-container pt-2" />
     </section>

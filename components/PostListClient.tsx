@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import PostCard, { PostCardConfig } from './PostCard'
+import T from './T'
+import { useLocale } from './useLocale'
 import { Post } from '@/lib/posts'
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
 
@@ -19,14 +21,16 @@ interface PostListClientProps {
  */
 export default function PostListClient({ posts, postsPerPage, cardConfig }: PostListClientProps) {
   const [currentPage, setCurrentPage] = useState(1)
+  const { locale } = useLocale()
+  const zh = locale === 'zh'
   const totalPages = Math.ceil(posts.length / postsPerPage) || 1
 
   if (posts.length === 0) {
     return (
       <div className="text-center py-16 text-[var(--muted-color)] card-radius-medium bg-[var(--secondary-bg)] border border-[var(--border-color)]">
         <div className="text-5xl mb-4 opacity-40">📝</div>
-        <p className="mb-1">暂无文章</p>
-        <p className="text-xs">前往 content/posts/ 目录创建你的第一篇文章</p>
+        <p className="mb-1"><T zh="暂无文章" en="No posts yet" /></p>
+        <p className="text-xs"><T zh="前往 content/posts/ 目录创建你的第一篇文章" en="Create your first post in content/posts/" /></p>
       </div>
     )
   }
@@ -65,12 +69,12 @@ export default function PostListClient({ posts, postsPerPage, cardConfig }: Post
       </div>
 
       {totalPages > 1 && (
-        <nav className="pagination mt-8" aria-label="分页">
+        <nav className="pagination mt-8" aria-label={zh ? '分页' : 'Pagination'}>
           <button
             onClick={() => goTo(1)}
             disabled={currentPage === 1}
             className="pagination-btn"
-            aria-label="第一页"
+            aria-label={zh ? '第一页' : 'First page'}
           >
             <ChevronsLeft size={14} />
           </button>
@@ -78,7 +82,7 @@ export default function PostListClient({ posts, postsPerPage, cardConfig }: Post
             onClick={() => goTo(currentPage - 1)}
             disabled={currentPage === 1}
             className="pagination-btn"
-            aria-label="上一页"
+            aria-label={zh ? '上一页' : 'Previous page'}
           >
             <ChevronLeft size={14} />
           </button>
@@ -103,7 +107,7 @@ export default function PostListClient({ posts, postsPerPage, cardConfig }: Post
             onClick={() => goTo(currentPage + 1)}
             disabled={currentPage === totalPages}
             className="pagination-btn"
-            aria-label="下一页"
+            aria-label={zh ? '下一页' : 'Next page'}
           >
             <ChevronRight size={14} />
           </button>
@@ -111,7 +115,7 @@ export default function PostListClient({ posts, postsPerPage, cardConfig }: Post
             onClick={() => goTo(totalPages)}
             disabled={currentPage === totalPages}
             className="pagination-btn"
-            aria-label="最后一页"
+            aria-label={zh ? '最后一页' : 'Last page'}
           >
             <ChevronsRight size={14} />
           </button>

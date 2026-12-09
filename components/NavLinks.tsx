@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useLocale } from './useLocale'
+import { navLabelEn } from '@/lib/i18n'
 
 export interface NavLinkItem {
   label: string
@@ -36,6 +38,10 @@ export default function NavLinks({
   onNavigate,
 }: NavLinksProps) {
   const pathname = usePathname() || '/'
+  const { locale } = useLocale()
+  // 菜单文案随界面语言切换：中文用配置原文，英文按路径/常见名映射
+  const labelOf = (item: NavLinkItem) =>
+    locale === 'zh' ? item.label : navLabelEn(item.path, item.label)
 
   const isActive = (path: string) => {
     const cur = normalize(pathname)
@@ -62,7 +68,7 @@ export default function NavLinks({
                 }`}
               >
                 {item.icon && <span className="shrink-0">{item.icon}</span>}
-                <span>{item.label}</span>
+                <span>{labelOf(item)}</span>
                 {item.badge && badges[item.badge] !== undefined && (
                   <span className="nav-badge ml-auto">{badges[item.badge]}</span>
                 )}
@@ -90,7 +96,7 @@ export default function NavLinks({
             }`}
           >
             {item.icon}
-            <span>{item.label}</span>
+            <span>{labelOf(item)}</span>
             {item.badge && badges[item.badge] !== undefined && (
               <span className="nav-badge">{badges[item.badge]}</span>
             )}

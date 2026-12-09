@@ -120,7 +120,7 @@ export default function PostEffects({
         const btn = document.createElement('button')
         btn.className = 'copy-btn'
         btn.type = 'button'
-        btn.textContent = '复制'
+        btn.textContent = document.documentElement.dataset.locale === 'en' ? 'Copy' : '复制'
         btn.style.opacity = '0'
         wrap.appendChild(btn)
 
@@ -134,14 +134,14 @@ export default function PostEffects({
           try {
             await navigator.clipboard.writeText(text)
             const old = btn.textContent
-            btn.textContent = '✓ 已复制'
+            btn.textContent = document.documentElement.dataset.locale === 'en' ? '✓ Copied' : '✓ 已复制'
             btn.style.color = 'var(--accent-color)'
             setTimeout(() => {
               btn.textContent = old
               btn.style.color = ''
             }, 1500)
           } catch {
-            btn.textContent = '复制失败'
+            btn.textContent = document.documentElement.dataset.locale === 'en' ? 'Copy failed' : '复制失败'
             setTimeout(() => (btn.textContent = '复制'), 1500)
           }
         }

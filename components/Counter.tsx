@@ -118,14 +118,14 @@ export function SiteCounter({ counter }: { counter: CounterConfig }) {
           {counter.showSitePv && (
             <span className="counter-item">
               <Eye size={13} />
-              <span>总访问 </span>
+              <span><span className="i18n-zh">总访问</span><span className="i18n-en">Visits</span> </span>
               <span id="busuanzi_site_pv" className="counter-num">-</span>
             </span>
           )}
           {counter.showSiteUv && (
             <span className="counter-item">
               <Users size={13} />
-              <span>总访客 </span>
+              <span><span className="i18n-zh">总访客</span><span className="i18n-en">Visitors</span> </span>
               <span id="busuanzi_site_uv" className="counter-num">-</span>
             </span>
           )}
@@ -135,14 +135,14 @@ export function SiteCounter({ counter }: { counter: CounterConfig }) {
           {counter.showSitePv && (
             <span className="counter-item">
               <Eye size={13} />
-              <span>总访问 </span>
+              <span><span className="i18n-zh">总访问</span><span className="i18n-en">Visits</span> </span>
               <span className="counter-num">{fmt(saobby.pv)}</span>
             </span>
           )}
           {counter.showSiteUv && (
             <span className="counter-item">
               <Users size={13} />
-              <span>总访客 </span>
+              <span><span className="i18n-zh">总访客</span><span className="i18n-en">Visitors</span> </span>
               <span className="counter-num">{fmt(saobby.uv)}</span>
             </span>
           )}
@@ -169,7 +169,7 @@ export function PageCounter({ counter }: { counter: CounterConfig }) {
     <span className="post-meta-item">
       <Eye size={14} />
       <span>
-        阅读 <span ref={ref} id="busuanzi_page_pv" className="counter-num">-</span>
+        <span className="i18n-zh">阅读</span><span className="i18n-en">Reads</span> <span ref={ref} id="busuanzi_page_pv" className="counter-num">-</span>
       </span>
       </span>
   )

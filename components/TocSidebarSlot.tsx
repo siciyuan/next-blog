@@ -100,7 +100,7 @@ export default function TocSidebarSlot({ collapsed = false }: TocSidebarSlotProp
         className="toc-title w-full justify-between hover:bg-transparent"
       >
         <span className="flex items-center gap-2">
-          <List size={14} /> 目录
+          <List size={14} /> <span className="i18n-zh">目录</span><span className="i18n-en">Contents</span>
           <span className="text-xs font-normal text-[var(--muted-color)]">({items.length})</span>
         </span>
         {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}

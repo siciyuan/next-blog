@@ -2,6 +2,8 @@ import Link from 'next/link'
 import type { Post } from '@/lib/posts'
 import { formatDateShort } from '@/lib/utils'
 import { CalendarDays } from 'lucide-react'
+import T from './T'
+import { monthEn } from '@/lib/i18n'
 
 interface ArchiveData {
   year: string
@@ -21,7 +23,7 @@ export default function ArchiveTimeline({ data }: ArchiveTimelineProps) {
   return (
     <div className="space-y-2">
       {data.length === 0 ? (
-        <div className="text-center py-12 text-[var(--muted-color)]">还没有任何文章哦～</div>
+        <div className="text-center py-12 text-[var(--muted-color)]"><T zh="还没有任何文章哦～" en="No posts yet" /></div>
       ) : (
         data.map((yearData) => {
           const yearCount = yearData.months.reduce((s, m) => s + m.posts.length, 0)
@@ -31,14 +33,14 @@ export default function ArchiveTimeline({ data }: ArchiveTimelineProps) {
                 <CalendarDays size={20} className="text-[var(--accent-color)]" />
                 <span>{yearData.year}</span>
                 <span className="text-sm font-normal text-[var(--muted-color)]">
-                  · {yearCount} 篇
+                  · {yearCount} <T zh="篇" en="posts" />
                 </span>
               </h2>
 
               {yearData.months.map((monthData) => (
                 <div key={monthData.month}>
                   <h3 className="archive-month">
-                    {monthData.month} 月
+                    <T zh={`${monthData.month} 月`} en={monthEn(monthData.month)} />
                     <span className="ml-1 text-xs opacity-70">({monthData.posts.length})</span>
                   </h3>
 

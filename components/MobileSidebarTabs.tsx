@@ -2,6 +2,8 @@
 
 import { useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { useLocale } from './useLocale'
+import { widgetLabelEn } from '@/lib/i18n'
 
 interface MobileSidebarTabsProps {
   widgets: { id: string; label: string; icon?: ReactNode; content: ReactNode }[]
@@ -16,6 +18,8 @@ interface MobileSidebarTabsProps {
 export default function MobileSidebarTabs({ widgets }: MobileSidebarTabsProps) {
   const [activeIdx, setActiveIdx] = useState(0)
   const [expanded, setExpanded] = useState(false)
+  const { locale } = useLocale()
+  const zh = locale === 'zh'
 
   if (widgets.length === 0) return null
 
@@ -40,7 +44,7 @@ export default function MobileSidebarTabs({ widgets }: MobileSidebarTabsProps) {
             style={i === activeIdx ? { background: 'var(--accent-color)' } : {}}
           >
             {w.icon}
-            {w.label}
+            {zh ? w.label : widgetLabelEn(w.id, w.label)}
           </button>
         ))}
       </div>
@@ -51,7 +55,7 @@ export default function MobileSidebarTabs({ widgets }: MobileSidebarTabsProps) {
           onClick={() => setExpanded((e) => !e)}
           className="flex items-center justify-between w-full px-3 py-2 text-xs text-[var(--muted-color)] hover:text-[var(--text-color)] transition-colors"
         >
-          <span>{expanded ? '点击折叠' : '点击展开'}</span>
+          <span>{expanded ? (zh ? '点击折叠' : 'Collapse') : zh ? '点击展开' : 'Expand'}</span>
           <ChevronDown
             size={14}
             className={`transition-transform ${expanded ? 'rotate-180' : ''}`}

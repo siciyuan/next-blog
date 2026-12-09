@@ -14,6 +14,7 @@ import IdleMount from '@/components/IdleMount'
 import { PageCounter } from '@/components/Counter'
 import { formatDate } from '@/lib/utils'
 import { absUrl, ogLocale, postJsonLd } from '@/lib/seo'
+import T from '@/components/T'
 
 // 非首屏关键交互组件用 dynamic(ssr:false)：
 // SSR 阶段不输出这些组件的 JS/DOM，首屏水合不会执行它们的 effect，
@@ -100,9 +101,9 @@ function PostNav({ prev, next }: { prev?: any; next?: any }) {
         aria-disabled={!prev}
       >
         <div className="post-nav-label flex items-center gap-1 text-[var(--accent-color)]">
-          <ChevronsLeft size={14} /> 上一篇
+          <ChevronsLeft size={14} /> <T zh="上一篇" en="Previous" />
         </div>
-        <div className="post-nav-title">{prev?.title ?? '没有上一篇了'}</div>
+        <div className="post-nav-title">{prev ? prev.title : <T zh="没有上一篇了" en="No previous post" />}</div>
       </Link>
       <Link
         href={next ? `/posts/${next.slug}/` : '#'}
@@ -110,11 +111,10 @@ function PostNav({ prev, next }: { prev?: any; next?: any }) {
         aria-disabled={!next}
       >
         <div className="post-nav-label flex items-center gap-1 justify-end text-[var(--accent-color)]">
-          下一篇 <ChevronsRight size={14} />
+          <T zh="下一篇" en="Next" /> <ChevronsRight size={14} />
         </div>
-        <div className="post-nav-title">{next?.title ?? '已经是最新一篇'}</div>
+        <div className="post-nav-title">{next ? next.title : <T zh="已经是最新一篇" en="This is the latest post" />}</div>
       </Link>
-      <script src="https://keepandroidopen.org/banner.js?size=minimal&animation=off"></script>
     </nav>
   )
 }
@@ -181,7 +181,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
             <span className="post-meta-item">
               <Calendar size={14} />
               <span>
-                发布于 <time dateTime={post.date}>{formatDate(post.date)}</time>
+                <T zh="发布于" en="Published" /> <time dateTime={post.date}>{formatDate(post.date)}</time>
               </span>
             </span>
 
@@ -189,7 +189,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
               <span className="post-meta-item">
                 <Edit size={14} />
                 <span>
-                  更新于 <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                  <T zh="更新于" en="Updated" /> <time dateTime={post.updated}>{formatDate(post.updated)}</time>
                 </span>
               </span>
             )}
@@ -197,14 +197,14 @@ export default async function PostPage({ params }: { params: { slug: string } })
             {postConf.showReadingTime && (
               <span className="post-meta-item">
                 <Clock size={14} />
-                <span>{post.readingTime} 分钟阅读</span>
+                <span>{post.readingTime} <T zh="分钟阅读" en="min read" /></span>
               </span>
             )}
 
             {postConf.showWordCount && (
               <span className="post-meta-item">
                 <Type size={14} />
-                <span>{post.wordCount.toLocaleString()} 字</span>
+                <span>{post.wordCount.toLocaleString()} <T zh="字" en="words" /></span>
               </span>
             )}
 
@@ -245,7 +245,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
                   <Shield size={18} className="mt-0.5 text-[var(--accent-color)] shrink-0" />
                   <div>
                     <div className="text-sm font-semibold mb-1" style={{ color: 'var(--accent-color)' }}>
-                      版权声明
+                      <T zh="版权声明" en="Copyright Notice" />
                     </div>
                     <div className="text-sm text-[color-mix(in_srgb,var(--text-color)_85%,transparent)] leading-relaxed">
                       {postConf.copyrightText}

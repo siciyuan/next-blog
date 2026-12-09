@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { getPostsByTag, getAllTags } from '@/lib/posts'
 import PostList from '@/components/PostList'
+import T from '@/components/T'
 
 // 静态导出：构建时预渲染所有标签页
 export async function generateStaticParams() {
@@ -22,9 +23,9 @@ export default async function TagPage({ params }: { params: { tag: string } }) {
     <div>
       <div className="mb-6">
         <h1 className="text-2xl font-bold" style={{ color: 'var(--heading-color)' }}>
-          标签: <span className="text-[var(--primary-color)]">#{tagName}</span>
+          <T zh="标签:" en="Tag:" /> <span className="text-[var(--primary-color)]">#{tagName}</span>
         </h1>
-        <p className="text-[var(--muted-color)] mt-1">共 {posts.length} 篇文章</p>
+        <p className="text-[var(--muted-color)] mt-1"><T zh={`共 ${posts.length} 篇文章`} en={`${posts.length} posts`} /></p>
       </div>
       <PostList posts={posts} postsPerPage={10} />
     </div>

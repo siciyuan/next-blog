@@ -1,5 +1,6 @@
 import { getAllTags } from '@/lib/posts'
 import { getConfig } from '@/lib/config'
+import T from '@/components/T'
 import TagCloud from '@/components/TagCloud'
 import Link from 'next/link'
 import { Hash } from 'lucide-react'
@@ -26,17 +27,17 @@ export default async function TagsIndexPage() {
         >
           <span className="inline-block w-1 h-8 bg-[var(--accent-color)] rounded-sm" />
           <Hash size={28} className="text-[var(--accent-color)]" />
-          全部标签
+          <T zh="全部标签" en="All Tags" />
         </h1>
         <p className="text-sm text-[var(--muted-color)]">
-          共 <span className="font-semibold text-[var(--accent-color)]">{tags.length}</span> 个标签，
-          <span className="font-semibold text-[var(--accent-color)] mx-1">{total}</span> 次使用
+          <T zh="共" en="" /> <span className="font-semibold text-[var(--accent-color)]">{tags.length}</span> <T zh="个标签，" en="tags," />
+          <span className="font-semibold text-[var(--accent-color)] mx-1">{total}</span> <T zh="次使用" en="uses" />
         </p>
       </header>
 
       {tags.length === 0 ? (
         <div className="text-center py-16 text-[var(--muted-color)] card-radius-medium bg-[var(--secondary-bg)] border border-[var(--border-color)]">
-          还没有任何标签，去文章中添加 <code>tags: [xxx]</code> front-matter 吧
+          <T zh="还没有任何标签，去文章中添加" en="No tags yet. Add" /> <code>tags: [xxx]</code> <T zh="front-matter 吧" en="to a post's front-matter" />
         </div>
       ) : (
         /* 大标签云 */
@@ -64,7 +65,7 @@ export default async function TagsIndexPage() {
             style={{ color: 'var(--heading-color)' }}
           >
             <span className="inline-block w-1 h-5 bg-[var(--accent-color)] rounded-sm" />
-            标签排行榜
+            <T zh="标签排行榜" en="Tag Ranking" />
           </h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {tags.slice(0, 20).map((t, i) => (
@@ -91,7 +92,7 @@ export default async function TagsIndexPage() {
                   </span>
                 </span>
                 <span className="text-xs text-[var(--muted-color)] shrink-0 ml-2">
-                  {t.count} 篇
+                  {t.count} <T zh="篇" en="posts" />
                 </span>
               </Link>
             ))}

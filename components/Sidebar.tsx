@@ -1,6 +1,8 @@
 import { getConfig } from '@/lib/config'
 import { getAllTags, getAllCategories, getAllPosts } from '@/lib/posts'
 import type { CSSProperties } from 'react'
+import T from './T'
+import { navLabelEn } from '@/lib/i18n'
 import TagCloud from './TagCloud'
 import TocSidebarSlot from './TocSidebarSlot'
 import MobileSidebarTabs from './MobileSidebarTabs'
@@ -136,7 +138,7 @@ function ProfileWidget({
           <span className="text-lg font-semibold" style={{ color: 'var(--accent-color)' }}>
             {postCount}
           </span>
-          <span className="text-xs text-[var(--muted-color)]">文章</span>
+          <span className="text-xs text-[var(--muted-color)]"><T zh="文章" en="Posts" /></span>
         </Link>
         <Link
           href="/categories/"
@@ -145,13 +147,13 @@ function ProfileWidget({
           <span className="text-lg font-semibold" style={{ color: 'var(--accent-color)' }}>
             {catCount}
           </span>
-          <span className="text-xs text-[var(--muted-color)]">分类</span>
+          <span className="text-xs text-[var(--muted-color)]"><T zh="分类" en="Categories" /></span>
         </Link>
         <Link href="/tags/" className="flex flex-col gap-1 hover:scale-105 transition-transform">
           <span className="text-lg font-semibold" style={{ color: 'var(--accent-color)' }}>
             {tagCount}
           </span>
-          <span className="text-xs text-[var(--muted-color)]">标签</span>
+          <span className="text-xs text-[var(--muted-color)]"><T zh="标签" en="Tags" /></span>
         </Link>
       </div>
     </div>
@@ -183,15 +185,16 @@ function StatsWidget({
   return (
     <div className="sidebar-widget card-radius-medium">
       <h3 className="sidebar-widget-title">
-        <BarChart3 size={15} /> 站点统计
+        <BarChart3 size={15} /> <T zh="站点统计" en="Site Stats" />
       </h3>
       <div className="grid grid-cols-2 gap-px bg-[var(--border-light)] rounded overflow-hidden">
         {[
-          { label: '文章总数', value: String(posts.length) },
-          { label: '总字数', value: wordsText },
-          { label: '运行天数', value: `${runningDays}` },
+          { label: '文章总数', en: 'Posts', value: String(posts.length) },
+          { label: '总字数', en: 'Words', value: wordsText },
+          { label: '运行天数', en: 'Days', value: `${runningDays}` },
           {
             label: '最近更新',
+            en: 'Updated',
             value: lastUpdated ? new Date(lastUpdated).toISOString().slice(5, 10) : '—',
           },
         ].map((item) => (
@@ -202,7 +205,7 @@ function StatsWidget({
             <span className="text-base font-semibold" style={{ color: 'var(--accent-color)' }}>
               {item.value}
             </span>
-            <span className="text-xs text-[var(--muted-color)]">{item.label}</span>
+            <span className="text-xs text-[var(--muted-color)]"><T zh={item.label} en={item.en} /></span>
           </div>
         ))}
       </div>
@@ -217,7 +220,7 @@ function SocialWidget({ config }: { config: BlogConfig }) {
   if (!config.social.length) return null
   return (
     <div className="sidebar-widget card-radius-medium">
-      <h3 className="sidebar-widget-title">社交链接</h3>
+      <h3 className="sidebar-widget-title"><T zh="社交链接" en="Social" /></h3>
       <div className="flex flex-wrap items-center justify-center gap-3">
         {config.social.map((item) => (
           <a
@@ -248,7 +251,7 @@ function MenuWidget({
 }) {
   return (
     <div className="sidebar-widget card-radius-medium">
-      <h3 className="sidebar-widget-title">导航菜单</h3>
+      <h3 className="sidebar-widget-title"><T zh="导航菜单" en="Menu" /></h3>
       <ul className="space-y-1">
         {config.nav.map((item) => (
           <li key={item.path}>
@@ -258,7 +261,7 @@ function MenuWidget({
             >
               <span className="flex items-center gap-2 text-[var(--text-color)] group-hover:text-[var(--accent-color)] transition-colors text-sm">
                 {item.icon && (navIconMap[item.icon] ?? <ChevronRight size={14} />)}
-                {item.label}
+                <T zh={item.label} en={navLabelEn(item.path, item.label)} />
               </span>
               {item.badge && badges[item.badge] !== undefined && (
                 <span className="nav-badge">{badges[item.badge]}</span>
@@ -280,7 +283,7 @@ function RecentPostsWidget({ posts, count }: { posts: Post[]; count: number }) {
   return (
     <div className="sidebar-widget card-radius-medium">
       <h3 className="sidebar-widget-title">
-        <Clock size={15} /> 最近文章
+        <Clock size={15} /> <T zh="最近文章" en="Recent Posts" />
       </h3>
       <ul className="space-y-2.5">
         {recentPosts.map((post, idx) => (
@@ -327,7 +330,7 @@ function CategoriesWidget({
   return (
     <div className="sidebar-widget card-radius-medium">
       <h3 className="sidebar-widget-title">
-        <FolderOpen size={15} /> 文章分类
+        <FolderOpen size={15} /> <T zh="文章分类" en="Categories" />
       </h3>
       <ul className="space-y-1.5">
         {categories.map((cat) => (
@@ -359,7 +362,7 @@ function TagCloudWidget({ tags }: { tags: { name: string; count: number }[] }) {
   return (
     <div className="sidebar-widget card-radius-medium">
       <h3 className="sidebar-widget-title">
-        <TagIcon size={15} /> 标签云
+        <TagIcon size={15} /> <T zh="标签云" en="Tag Cloud" />
       </h3>
       <TagCloud tags={tags} />
     </div>
@@ -378,7 +381,7 @@ function FriendLinksWidget({
   return (
     <div className="sidebar-widget card-radius-medium">
       <h3 className="sidebar-widget-title">
-        <LinkIcon size={15} /> 友情链接
+        <LinkIcon size={15} /> <T zh="友情链接" en="Friend Links" />
       </h3>
       <div className="space-y-1">
         {links.map((link) => (

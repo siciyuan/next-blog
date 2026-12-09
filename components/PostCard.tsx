@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Post } from '@/lib/posts'
 import { formatDate } from '@/lib/utils'
+import T from './T'
 import { Clock, Calendar, Hash, FolderOpen, ChevronRight, Pin } from 'lucide-react'
 
 /**
@@ -50,9 +51,9 @@ export default function PostCard({ post, config }: PostCardProps) {
           <span
             className="inline-flex items-center gap-1 text-xs font-medium text-white px-2 py-0.5 rounded"
             style={{ background: 'var(--accent-color)' }}
-            title="置顶文章"
+            title="置顶文章 / Pinned"
           >
-            <Pin size={11} /> 置顶
+            <Pin size={11} /> <T zh="置顶" en="Pinned" />
           </span>
         )}
         <Link href={`/posts/${post.slug}/`}>
@@ -71,7 +72,7 @@ export default function PostCard({ post, config }: PostCardProps) {
           <>
             <span className="post-meta-divider">·</span>
             <span className="post-meta-item text-[var(--muted-color)]">
-              更新于 {formatDate(post.updated)}
+              <T zh="更新于" en="Updated" /> {formatDate(post.updated)}
             </span>
           </>
         )}
@@ -80,7 +81,7 @@ export default function PostCard({ post, config }: PostCardProps) {
           <>
             <span className="post-meta-divider">·</span>
             <span className="post-meta-item">
-              <Clock size={13} /> {post.readingTime} 分钟阅读
+              <Clock size={13} /> {post.readingTime} <T zh="分钟阅读" en="min read" />
             </span>
           </>
         )}
@@ -88,7 +89,7 @@ export default function PostCard({ post, config }: PostCardProps) {
         {config.showWordCount && (
           <>
             <span className="post-meta-divider">·</span>
-            <span className="post-meta-item">{post.wordCount.toLocaleString()} 字</span>
+            <span className="post-meta-item">{post.wordCount.toLocaleString()} <T zh="字" en="words" /></span>
           </>
         )}
       </div>
@@ -123,7 +124,7 @@ export default function PostCard({ post, config }: PostCardProps) {
           href={`/posts/${post.slug}/`}
           className="inline-flex items-center gap-0.5 text-sm font-medium text-[var(--text-color)] hover:text-[var(--accent-color)] transition-colors group"
         >
-          阅读全文
+          <T zh="阅读全文" en="Read more" />
           <ChevronRight size={15} className="transition-transform group-hover:translate-x-1" />
         </Link>
       </div>
