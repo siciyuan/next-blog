@@ -936,6 +936,12 @@ a:hover {
   flex: 0 0 auto;
 }
 
+/* 外框自身也必须倒圆角：否则关于页 avatar-frame 上的 shadow-lg
+   投影仍是方形，看起来就像圆形头像后面垫了一个方形底座（“有边角”）。 */
+.avatar-frame.is-round {
+  border-radius: 50%;
+}
+
 .avatar {
   position: relative;
   z-index: 1;
