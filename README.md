@@ -14,7 +14,7 @@
 - **文章能力**：Markdown + GFM、代码语法高亮（多主题）、代码复制、行号、目录 TOC、阅读进度、上一篇/下一篇、封面、置顶
 - **搜索**：`Ctrl/⌘ + K` 唤起，标题/摘要匹配，结果内**命中关键词高亮**
 - **评论**：giscus / utterances / disqus / waline
-- **访问统计**：不蒜子（busuanzi）/ saobby
+- **访问统计**：不蒜子（busuanzi）/ Vercount / saobby
 - **SEO**：canonical、Open Graph、Twitter Card、结构化数据（WebSite / Person / BlogPosting）、`sitemap.xml`、`robots.txt`、RSS
 - **自定义注入**：在 `config.yml` 里配置外部脚本 / 内联脚本 / 原始 HTML，注入到每个页面并常驻
 - 归档、分类、标签、友情链接、关于页
@@ -89,7 +89,7 @@ comments:
 
 counter:
   enable: true
-  provider: "busuanzi"    # busuanzi | saobby
+  provider: "vercount"    # busuanzi | vercount | saobby
 
 post:
   showNav: true           # 上一篇/下一篇

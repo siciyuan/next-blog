@@ -6,6 +6,7 @@ import { Eye, Users } from 'lucide-react'
 import type { CounterConfig } from '@/lib/config'
 
 const BUSUANZI_SRC = '//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js'
+const VERCOUNT_SRC = 'https://events.vercount.one/js'
 
 /* ---------------- 不蒜子（busuanzi） ---------------- */
 
@@ -14,6 +15,9 @@ declare global {
     __bszLoaded?: boolean
     __bszPath?: string
     __bszTimer?: ReturnType<typeof setTimeout>
+    __vercountLoaded?: boolean
+    __vercountPath?: string
+    __vercountTimer?: ReturnType<typeof setTimeout>
   }
 }
 
@@ -51,6 +55,52 @@ function runBusuanzi() {
     const s = document.createElement('script')
     s.src = BUSUANZI_SRC
     s.dataset.bszRerun = String(Date.now())
+    document.head.appendChild(s)
+    s.onload = () => s.remove()
+  }, 300)
+}
+
+/* ---------------- Vercount ---------------- */
+
+/**
+ * 加载 / 重新执行 Vercount 脚本（https://www.vercount.one/）。
+ * 官方脚本：<script defer src="https://events.vercount.one/js"></script>
+ * 它会填充页面上固定 id 的 span：
+ *   - vercount_value_site_pv / vercount_value_site_uv（站点级，页脚）
+ *   - vercount_value_page_pv（单页 PV，文章页 meta）
+ * 与不蒜子一样，SPA 客户端导航后需要按【当前 URL】重新执行一次，
+ * page_pv 才会更新到新页面；同一路由不重复执行。
+ */
+function runVercount() {
+  if (typeof document === 'undefined') return
+  const path = window.location.pathname
+
+  if (!window.__vercountLoaded) {
+    if (document.querySelector('script[data-vercount]')) return
+    const s = document.createElement('script')
+    s.src = VERCOUNT_SRC
+    s.defer = true
+    s.dataset.vercount = '1'
+    s.onload = () => {
+      window.__vercountLoaded = true
+      window.__vercountPath = path
+    }
+    // 统计服务不可用时静默失败，页面上保留占位符
+    s.onerror = () => {
+      s.remove()
+    }
+    document.head.appendChild(s)
+    return
+  }
+
+  if (window.__vercountPath === path) return
+  window.__vercountPath = path
+  if (window.__vercountTimer) clearTimeout(window.__vercountTimer)
+  // 去抖：等客户端导航的 DOM 更新完再执行，确保新 span 已在文档里
+  window.__vercountTimer = setTimeout(() => {
+    const s = document.createElement('script')
+    s.src = VERCOUNT_SRC
+    s.dataset.vercountRerun = String(Date.now())
     document.head.appendChild(s)
     s.onload = () => s.remove()
   }, 300)
@@ -101,36 +151,26 @@ function useSaobby(id?: string) {
 /* ---------------- 页脚：站点级计数 ---------------- */
 
 export function SiteCounter({ counter }: { counter: CounterConfig }) {
+  const pathname = usePathname()
   const saobby = useSaobby(counter.provider === 'saobby' ? counter.saobbyId : undefined)
 
   useEffect(() => {
     if (counter.provider === 'busuanzi') runBusuanzi()
-  }, [counter.provider])
+    else if (counter.provider === 'vercount') runVercount()
+  }, [counter.provider, counter.enable, pathname])
 
   if (!counter.enable || (!counter.showSitePv && !counter.showSiteUv)) return null
 
   const fmt = (n?: number) => (typeof n === 'number' ? n.toLocaleString() : '—')
 
+  const isVercount = counter.provider === 'vercount'
+  const sitePvId = isVercount ? 'vercount_value_site_pv' : 'busuanzi_site_pv'
+  const siteUvId = isVercount ? 'vercount_value_site_uv' : 'busuanzi_site_uv'
+  const placeholder = isVercount ? 'Loading' : '-'
+
   return (
     <div className="site-counter">
-      {counter.provider === 'busuanzi' ? (
-        <>
-          {counter.showSitePv && (
-            <span className="counter-item">
-              <Eye size={13} />
-              <span><span className="i18n-zh">总访问</span><span className="i18n-en">Visits</span> </span>
-              <span id="busuanzi_site_pv" className="counter-num">-</span>
-            </span>
-          )}
-          {counter.showSiteUv && (
-            <span className="counter-item">
-              <Users size={13} />
-              <span><span className="i18n-zh">总访客</span><span className="i18n-en">Visitors</span> </span>
-              <span id="busuanzi_site_uv" className="counter-num">-</span>
-            </span>
-          )}
-        </>
-      ) : (
+      {counter.provider === 'saobby' ? (
         <>
           {counter.showSitePv && (
             <span className="counter-item">
@@ -147,30 +187,52 @@ export function SiteCounter({ counter }: { counter: CounterConfig }) {
             </span>
           )}
         </>
+      ) : (
+        <>
+          {counter.showSitePv && (
+            <span className="counter-item">
+              <Eye size={13} />
+              <span><span className="i18n-zh">总访问</span><span className="i18n-en">Visits</span> </span>
+              <span id={sitePvId} className="counter-num">{placeholder}</span>
+            </span>
+          )}
+          {counter.showSiteUv && (
+            <span className="counter-item">
+              <Users size={13} />
+              <span><span className="i18n-zh">总访客</span><span className="i18n-en">Visitors</span> </span>
+              <span id={siteUvId} className="counter-num">{placeholder}</span>
+            </span>
+          )}
+        </>
       )}
     </div>
   )
 }
 
-/* ---------------- 文章页：本页阅读量（仅不蒜子支持按页统计） ---------------- */
+/* ---------------- 文章页：本页阅读量（busuanzi / vercount 支持按页统计） ---------------- */
 
 export function PageCounter({ counter }: { counter: CounterConfig }) {
   const pathname = usePathname()
   const ref = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    if (counter.provider !== 'busuanzi') return
-    runBusuanzi()
+    if (counter.provider === 'busuanzi') runBusuanzi()
+    else if (counter.provider === 'vercount') runVercount()
   }, [pathname, counter.provider])
 
-  if (!counter.enable || !counter.showPagePv || counter.provider !== 'busuanzi') return null
+  if (!counter.enable || !counter.showPagePv || counter.provider === 'saobby') return null
+
+  const isVercount = counter.provider === 'vercount'
+  const pagePvId = isVercount ? 'vercount_value_page_pv' : 'busuanzi_page_pv'
+  const placeholder = isVercount ? 'Loading' : '-'
 
   return (
     <span className="post-meta-item">
       <Eye size={14} />
       <span>
-        <span className="i18n-zh">阅读</span><span className="i18n-en">Reads</span> <span ref={ref} id="busuanzi_page_pv" className="counter-num">-</span>
+        <span className="i18n-zh">本页访问</span><span className="i18n-en">Total Page View</span>{' '}
+        <span ref={ref} id={pagePvId} className="counter-num">{placeholder}</span>
       </span>
-      </span>
+    </span>
   )
 }

@@ -124,7 +124,7 @@ export default async function Footer() {
             />
           )}
 
-          {/* 访问计数器（不蒜子 / saobby，config.yml 配置） */}
+          {/* 访问计数器（busuanzi / vercount / saobby，config.yml 配置） */}
           <SiteCounter counter={config.counter} />
         </div>
       </div>

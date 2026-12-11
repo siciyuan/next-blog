@@ -196,9 +196,9 @@ export interface SearchConfig {
 }
 
 // ============================================================
-// Visit Counter（访问计数器：不蒜子 / saobby）
+// Visit Counter（访问计数器：busuanzi / vercount / saobby）
 // ============================================================
-export type CounterProvider = 'busuanzi' | 'saobby'
+export type CounterProvider = 'busuanzi' | 'vercount' | 'saobby'
 
 export interface CounterConfig {
   enable: boolean
@@ -209,7 +209,7 @@ export interface CounterConfig {
   showSitePv: boolean
   /** 页脚显示总访客数 */
   showSiteUv: boolean
-  /** 文章页 meta 显示本页阅读量（仅 busuanzi 支持按页统计） */
+  /** 文章页 meta 显示本页阅读量（busuanzi / vercount 支持按页统计） */
   showPagePv: boolean
 }
 

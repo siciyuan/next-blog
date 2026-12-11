@@ -205,15 +205,17 @@ comments:
 # ============================================================
 counter:
   enable: true
-  # busuanzi：不蒜子，按域名统计，免注册免 ID（默认）
+  # busuanzi：不蒜子，按域名统计，免注册免 ID
+  # vercount： Vercount（https://www.vercount.one/），不蒜子的更快更稳替代，
+  #           官方脚本会自动同步不蒜子历史数据，免注册免 ID（默认）
   # saobby：  需在 https://w.saobby.com 申请计数器 ID
-  provider: "busuanzi"
+  provider: "vercount"
   # provider: "saobby" 时填写（即 https://w.saobby.com/w/<这个ID>）
   saobbyId: "bpxmok1l"
   # 页脚：总访问量 / 总访客数
   showSitePv: true
   showSiteUv: true
-  # 文章页 meta：本页阅读量（仅 busuanzi 支持按页统计）
+  # 文章页 meta：本页阅读量（busuanzi / vercount 支持按页统计）
   showPagePv: true
 
 # ============================================================
