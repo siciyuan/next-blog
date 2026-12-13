@@ -281,14 +281,4 @@ custom:
   html:
 - position: "bodyEnd"
    content: '<script>
-(() => {
-  const link = document.createElement("a");
-  link.href = "https://keepunlockable.kdns.fr/";
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.setAttribute("aria-label", "保持手机开放: 我们的设备，不该由厂商替我们上锁");
-  link.innerHTML = "<span aria-hidden=\"true\" style=\"color:#d32f2f\">●</span><span>保持手机开放 · 把选择权还给设备所有者</span><span aria-hidden=\"true\">→</span>";
-  link.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;max-width:100%;color:#d32f2f;text-decoration:none;border-bottom:1px solid currentColor;font-family:system-ui,sans-serif;font-size:16px;font-weight:650;line-height:1.7;";
-  document.currentScript.insertAdjacentElement("afterend", link);
-})();
-</script>'
+(() => {const link = document.createElement("a");link.href = "https://keepunlockable.kdns.fr/";link.target = "_blank";link.rel = "noopener noreferrer";link.setAttribute("aria-label", "保持手机开放: 我们的设备，不该由厂商替我们上锁");link.innerHTML = "<span aria-hidden=\"true\" style=\"color:#d32f2f\">●</span><span>保持手机开放 · 把选择权还给设备所有者</span><span aria-hidden=\"true\">→</span>";link.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;max-width:100%;color:#d32f2f;text-decoration:none;border-bottom:1px solid currentColor;font-family:system-ui,sans-serif;font-size:16px;font-weight:650;line-height:1.7;";document.currentScript.insertAdjacentElement("afterend", link);})();</script>'
